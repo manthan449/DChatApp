@@ -1,0 +1,386 @@
+.NavBar {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0.8rem 0;
+}
+
+.NavBar_Box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Logo Section */
+.NavBar_Box_left {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.NavBar_Box_left:hover {
+  transform: scale(1.05);
+}
+
+.NavBar_Box_left img {
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Right Section */
+.NavBar_Box_right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+/* Desktop Menu */
+.NavBar_Box_right_menu {
+  display: flex;
+  gap: 0.5rem;
+  margin-right: 1rem;
+}
+
+.NavBar_Box_right_menu_item_link {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  padding: 0.6rem 1.2rem;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  position: relative;
+  white-space: nowrap;
+}
+
+.NavBar_Box_right_menu_item_link:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.active_btn {
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.active_btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background: white;
+  border-radius: 10px;
+}
+
+/* Wallet & Action Section */
+.NavBar_Box_right_connect {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.connect_button {
+  background: white;
+  color: #667eea;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 180px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 2px solid transparent;
+}
+
+.connect_button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  background: #f8f9fa;
+}
+
+.connect_button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.account_info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.user_name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.user_name::before {
+  content: '👤';
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.address_tag {
+  font-size: 0.7rem;
+  color: #666;
+  background: #f0f0f0;
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  font-family: monospace;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.address_tag::before {
+  content: '🔷';
+  font-size: 0.6rem;
+  opacity: 0.7;
+}
+
+.add_friend_button {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3);
+}
+
+.add_friend_button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+}
+
+.add_friend_button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Mobile Menu Button */
+.NavBar_Box_right_open {
+  display: none;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.NavBar_Box_right_open:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.NavBar_Box_right_open img {
+  filter: brightness(0) invert(1);
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile Menu */
+.mobile_menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 300px;
+  height: 100vh;
+  background: white;
+  padding: 2rem;
+  box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+  transition: right 0.3s ease;
+  overflow-y: auto;
+}
+
+.mobile_menu.active {
+  right: 0;
+}
+
+.mobile_menu_item_link {
+  display: block;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  padding: 1rem;
+  margin: 0.5rem 0;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-size: 1.1rem;
+}
+
+.mobile_menu_item_link:hover {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transform: translateX(-5px);
+}
+
+.mobile_menu_close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #f0f0f0;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.mobile_menu_close:hover {
+  background: #ff6b6b;
+  transform: rotate(90deg);
+}
+
+.mobile_menu_close img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+  .NavBar_Box {
+    padding: 0 1rem;
+  }
+
+  .NavBar_Box_right_menu {
+    gap: 0.3rem;
+  }
+
+  .NavBar_Box_right_menu_item_link {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .NavBar {
+    padding: 0.5rem 0;
+  }
+
+  .NavBar_Box_right_menu {
+    display: none;
+  }
+
+  .NavBar_Box_right_open {
+    display: flex;
+  }
+
+  .mobile_menu {
+    display: block;
+  }
+
+  .NavBar_Box_right_connect {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .connect_button {
+    min-width: auto;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .add_friend_button {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .account_info {
+    align-items: center;
+  }
+
+  .address_tag {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .NavBar_Box {
+    padding: 0 0.8rem;
+  }
+
+  .NavBar_Box_left img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .connect_button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .add_friend_button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .user_name {
+    font-size: 0.8rem;
+  }
+
+  .address_tag {
+    font-size: 0.6rem;
+  }
+}
+
+/* Animation for wallet connection */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+  }
+}
+
+.connect_button:not(:disabled) {
+  animation: pulse 2s infinite;
+}
+
+/* Loading state */
+.connect_button:disabled {
+  background: linear-gradient(135deg, #a8b0c0 0%, #8f9bb3 100%);
+  color: white;
+}
